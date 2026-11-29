@@ -13,7 +13,7 @@
 - [Code of Conduct](../CODE_OF_CONDUCT.md): oczekiwane zachowania i obsługa zgłoszeń.
 - [GOVERNANCE](../GOVERNANCE.md): role, proces podejmowania decyzji, odpowiedzialność.
 - [SUPPORT](../SUPPORT.md): sposób uzyskiwania pomocy i zgłaszania awarii.
-- [Runbook](operations/runbook.md): instalacja operacyjna, diagnostyka, rollback, bez sekretów.
+- [Runbook](runbook.md): instalacja operacyjna, diagnostyka, rollback, bez sekretów.
 - [GitHub Pages](pages.md): odrębne `pages/`, tylko materiały publiczne, bez instrukcji agentowych i uwag redakcyjnych.
 
 ## Budżet znaków

@@ -52,7 +52,7 @@ REQUIRED = (
     "docs/architecture/components.md", "docs/architecture/data-flow.md",
     "docs/architecture/deployment.md", "docs/security/threat-model.md",
     "docs/security/incident-response.md", "docs/adr/README.md",
-    "docs/adr/0002-security-boundaries.md", "docs/operations/runbook.md",
+    "docs/adr/0002-security-boundaries.md", "docs/runbook.md",
     "scripts/validate_documentation.py", "tests/test_documentation_policy.py",
     "docs/contracts.md", "docs/compatibility.md", "docs/consumers.md",
     "docs/dependencies.md", "docs/testing.md", "docs/installation.md",
