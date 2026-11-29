@@ -23,7 +23,7 @@
     "docs/adr/README.md": 5000,
     "docs/adr/0001-contract.md": 6500,
     "docs/adr/0002-security-boundaries.md": 6500,
-    "docs/operations/runbook.md": 8500,
+    "docs/runbook.md": 8500,
     "docs/privacy.md": 9000,
     "docs/testing.md": 9000,
     "docs/releases.md": 9000,
