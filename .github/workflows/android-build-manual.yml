@@ -1,6 +1,15 @@
 name: Build engineering APK and AAB (no publication)
 on:
   workflow_dispatch:
+    inputs:
+      export-packages:
+        description: Export engineering packages (no publication)
+        type: boolean
+        default: false
+      storage-approved:
+        description: Confirm storage below 75% and approve this run only
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -13,6 +22,9 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
+      - name: Require storage approval for package export
+        if: inputs.export-packages && (!inputs.storage-approved || github.run_attempt != 1)
+        run: exit 1
       - run: test "$(git rev-parse HEAD)" = "${{ github.sha }}"
       - run: python3 scripts/generate_kotlin_session_graph.py --check
       - uses: actions/setup-java@v6
@@ -92,7 +104,18 @@ jobs:
           done
           (cd build/engineering && sha256sum *.apk *.aab > SHA256SUMS)
           printf '%s\n' "$GITHUB_SHA" > build/engineering/COMMIT
+      - name: Check package storage budget
+        if: inputs.export-packages && inputs.storage-approved && github.run_attempt == 1
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          paths = [p for p in Path("build/engineering").rglob("*") if p.is_file()]
+          size = sum(p.stat().st_size for p in paths)
+          if not paths or size > 100 * 1024**2:
+              raise SystemExit(f"Package storage budget exceeded or empty: {size}")
+          PY
       - name: Record engineering-only artifact
+        if: inputs.export-packages && inputs.storage-approved && github.run_attempt == 1
         uses: actions/upload-artifact@v7
         with:
           name: engineering-debug-packages
