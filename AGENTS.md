@@ -81,3 +81,7 @@ Na Androidzie stosuj analogiczną prostotę i responsywny układ, bez narzucania
 
 ## Aparatura (Devices)
 Jeśli aplikacja korzysta z rzeczywistych urządzeń, źródłem kontraktów, kalibracji i diagnostyki jest `MatPomGit/devices`. Używaj ID urządzenia i przypiętego SHA; nie kopiuj prywatnego inwentarza. Dostęp wyłącznie na uprawnionym stanowisku; tryb offline, mock i CI nie wymagają prywatnego repo. Brak sprzętu oznacza NOT_RUN.
+
+## Polityka przechowywania danych (v1.0.1)
+
+Zero-spend. Maks. 5 nowych śledzonych plików na PR bez osobnej zgody. Nie commituj buildów, cache, logów, zrzutów, duplikatów ani tymczasowych wyników. Zachowuj źródła i dowody naukowe; duże lub chronione dane w zatwierdzonym magazynie lokalnym, bez automatycznego usuwania. Domyślnie zakaz uploadu Actions artifacts, cache, release assets oraz zrzutów/filmów/trace Playwright. Standardowe wyjątki wymagają osobnej zgody na run po potwierdzeniu salda poniżej 75%, retencji 1 dzień i limitu 10 MiB łącznie; Pages 50 MiB, instalatory 100 MiB. Jedyny aktualny wyjątek: ręczny eksport APK/AAB, `export-packages=true` i `storage-approved=true`, pierwsza próba run, 100 MiB łącznie z sumami kontrolnymi; brak publikacji. Nieznane saldo blokuje upload. Zgoda to deklaracja, nie pomiar. Walidator odrzuca standardowe operacje uploadu/cache poza kontrolowanym wyjątkiem. Skan statyczny nie zastępuje kontroli skryptów i rozliczeń. Raportuj liczbę nowych plików i wyjątki.
