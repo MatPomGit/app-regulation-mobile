@@ -81,3 +81,6 @@ Na Androidzie stosuj analogiczną prostotę i responsywny układ, bez narzucania
 
 ## Aparatura (Devices)
 Jeśli aplikacja korzysta z rzeczywistych urządzeń, źródłem kontraktów, kalibracji i diagnostyki jest `MatPomGit/devices`. Używaj ID urządzenia i przypiętego SHA; nie kopiuj prywatnego inwentarza. Dostęp wyłącznie na uprawnionym stanowisku; tryb offline, mock i CI nie wymagają prywatnego repo. Brak sprzętu oznacza NOT_RUN.
+
+## Nazewnictwo
+Prefiks `app-` identyfikuje repozytoria i komponenty aplikacyjne, a `arc-` programy badawcze. Nie przenoś prefiksu ARC do nazwy użytkowej aplikacji. Tutaj: `app-regulation-mobile` (repozytorium i component_id), Regulation Mobile (nazwa użytkowa), ARC Neuro i ARC XR (programy). Nie zmieniaj historycznych identyfikatorów ani kontraktów instalacji bez osobnej decyzji.
