@@ -159,3 +159,37 @@ retries on the same preview screen; pause/stop does not revoke them.
 Screen exit/recreation clears the in-memory album. Polish user instructions
 describe these boundaries. These features are implemented but their appeal to
 children has not been measured; the linked older APK does not include them.
+
+## Próby stanowiskowe P01/P02 (tylko build debug)
+
+Zbuduj i zainstaluj wariant `coreDebug` (P01) albo `facialDebug` (P01 i P02):
+`gradle :app:installCoreDebug :app:installFacialDebug` z katalogu `android/` na jednym telefonie.
+Uruchom ikonę **ARC-ADHD: próby techniczne**. Do P02 używaj tylko wariantu facial
+i tej samej wersji na tym samym telefonie. Wykonaj osobno AB i BA, najlepiej
+przy tym samym oświetleniu, odświeżaniu i obciążeniu. Skieruj przednią kamerę
+na nieruchomy przedmiot. Kamera włącza się tylko po wyborze P02 i zgodzie
+systemowej; zamyka się po próbie, zatrzymaniu, błędzie lub wyjściu z ekranu.
+
+- **P01:** 12 syntetycznych, naprzemiennych okazji GO/NO-GO w stałej Regule B,
+  okno odpowiedzi 1500 ms (wariant nakładania) i przerwa co najmniej 500 ms.
+  Nie dotykaj bodźców: odpowiedzi są syntetyczne. Dopasowana referencja
+  inżynierska zasila istniejący scorer B. Raport zapisuje czasy rozpoczęcia,
+  zamknięcia i uzyskania wyniku oraz odrębny warunek trzeciej aktualizacji
+  przed 30 s. Czas startu to znacznik programowy, nie fizyczny onset ekranu.
+- **P02:** ten sam scenariusz i zegar dla kamery wyłączonej i włączonej.
+  Raportuje p95 z `FrameMetrics.TOTAL_DURATION`, p95 bezwzględnego odchylenia
+  programowego startu i pokrycie: zamknięte okazje z co najmniej jedną
+  klatką przechodzącą prostą kontrolę jasności. To pomiar obciążenia
+  kamerą i dostarczania użytecznych technicznie klatek, **nie** trafność
+  detekcji twarzy, spojrzenia ani badawcze pokrycie cech. Nie zapisuje
+  obrazu ani jasności. Utrata powiadomień FrameMetrics, brak klatek
+  lub niepełny scenariusz wykluczają porównanie odpowiednich par.
+- Raport JSON pozostaje w prywatnym katalogu aplikacji. Po każdej kolejności
+  skopiuj go przyciskiem, zanim uruchomisz następną, lub zapisz poleceniem
+  `adb exec-out run-as pl.edu.prz.arcadhd.facial cat files/adhd-engineering.json > p02-ab.json`
+  (dla wariantu core zamień `.facial` na `.core`). Zapisz osobno SHA użytego
+  źródła, kolejność i warunki stanowiskowe. Przerwanie nie zastępuje
+  poprzedniego pełnego raportu.
+
+Nie uruchamiać z uczestnikami. Mechanizm nie modyfikuje głównego dziennika,
+nie zamraża protokołu, nie ustala progów kwalifikacji i nie działa w release.
