@@ -1,4 +1,4 @@
-name: Publish ARC-ADHD to Google Play internal testing
+name: Publish ARC Regulation Mobile to Google Play internal testing
 
 on:
   workflow_dispatch:
