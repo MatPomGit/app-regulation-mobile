@@ -1,4 +1,4 @@
-# Roadmap: ARC Regulation Mobile
+# Roadmap: Regulation Mobile
 
 Version: 1.0.0 | 2026-12-03 | Engineering prototype, not participant-ready
 
