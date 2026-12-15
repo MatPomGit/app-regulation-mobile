@@ -8,7 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
 /** Fixed engineering palette keeps contrast independent of the phone wallpaper. */
-object ArcColors {
+object RegulationColors {
     val blue = Color(0xFF176ECB)
     val orange = Color(0xFFB74D00)
     val light = lightColorScheme(
@@ -38,7 +38,7 @@ object ArcColors {
 }
 
 @Composable
-fun ArcTheme(content: @Composable () -> Unit) {
-    MaterialTheme(colorScheme = if (isSystemInDarkTheme()) ArcColors.dark else ArcColors.light,
+fun RegulationTheme(content: @Composable () -> Unit) {
+    MaterialTheme(colorScheme = if (isSystemInDarkTheme()) RegulationColors.dark else RegulationColors.light,
         content = content)
 }

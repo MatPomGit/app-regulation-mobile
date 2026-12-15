@@ -6,7 +6,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** Check actual theme tokens so later palette edits cannot quietly reduce readable contrast. */
-class ArcContrastTest {
+class RegulationContrastTest {
     private fun luminance(color: Color): Double {
         fun linear(value: Float): Double = if (value <= 0.04045f) value / 12.92
             else ((value + 0.055) / 1.055).pow(2.4)
@@ -18,7 +18,7 @@ class ArcContrastTest {
     }
 
     @Test fun readableThemePairsMeetNormalTextContrast() {
-        listOf(ArcColors.light, ArcColors.dark).forEach { colors ->
+        listOf(RegulationColors.light, RegulationColors.dark).forEach { colors ->
             listOf(
                 "primary" to (colors.primary to colors.onPrimary),
                 "primaryContainer" to (colors.primaryContainer to colors.onPrimaryContainer),
@@ -37,8 +37,8 @@ class ArcContrastTest {
     }
 
     @Test fun bothStimuliRemainDiscernibleFromTheBackground() {
-        listOf(ArcColors.light, ArcColors.dark).forEach { theme ->
-            listOf(ArcColors.blue, ArcColors.orange).forEach { stimulus ->
+        listOf(RegulationColors.light, RegulationColors.dark).forEach { theme ->
+            listOf(RegulationColors.blue, RegulationColors.orange).forEach { stimulus ->
                 assertTrue("Stimulus contrast must be >= 3", contrast(stimulus, theme.surface) >= 3.0)
             }
         }

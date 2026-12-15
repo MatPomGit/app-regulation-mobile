@@ -1,4 +1,4 @@
-# ARC-ADHD native Android application
+# Regulation Mobile native Android application
 
 Status: canonical implementation scaffold with an interactive Signal Gate engineering preview. It is not a participant-ready research build.
 
@@ -164,7 +164,7 @@ children has not been measured; the linked older APK does not include them.
 
 Zbuduj i zainstaluj wariant `coreDebug` (P01) albo `facialDebug` (P01 i P02):
 `gradle :app:installCoreDebug :app:installFacialDebug` z katalogu `android/` na jednym telefonie.
-Uruchom ikonę **ARC-ADHD: próby techniczne**. Do P02 używaj tylko wariantu facial
+Uruchom ikonę **Regulation Mobile: próby techniczne**. Do P02 używaj tylko wariantu facial
 i tej samej wersji na tym samym telefonie. Wykonaj osobno AB i BA, najlepiej
 przy tym samym oświetleniu, odświeżaniu i obciążeniu. Skieruj przednią kamerę
 na nieruchomy przedmiot. Kamera włącza się tylko po wyborze P02 i zgodzie
@@ -193,3 +193,21 @@ systemowej; zamyka się po próbie, zatrzymaniu, błędzie lub wyjściu z ekranu
 
 Nie uruchamiać z uczestnikami. Mechanizm nie modyfikuje głównego dziennika,
 nie zamraża protokołu, nie ustala progów kwalifikacji i nie działa w release.
+
+### Automatyczne metadane raportu debug
+
+Eksport JSON schema 1 zachowuje dotychczasowe pola i dodaje `device`
+(producent, model, wersja Androida i SDK), `build_provenance` (versionCode,
+Git SHA oraz stan checkoutu clean/dirty/unknown) i w każdym przebiegu pomiarowym
+`display_refresh_hz_start` oraz `display_refresh_hz_end`. Odświeżanie
+to dwa odczyty trybu ekranu, nie rzeczywiste FPS ani monitoring ciągły.
+Brak wartości jest zapisywany jako JSON null. Git jest odczytywany przy
+konfiguracji kompilacji; SHA opisuje HEAD, nie wszystkie bajty APK.
+Dirty oznacza zmiany lokalne; unknown lub brak SHA nie potwierdza czystej
+kompilacji. Dla archiwum źródeł bez Git SHA pozostaje null. Nie zmieniaj
+źródeł podczas budowy. Starsze raporty bez nowych pól pozostają poprawne.
+
+Metadane nie wymagają dodatkowych uprawnień, nie obejmują numeru seryjnego,
+IMEI, Android ID ani lokalizacji. Dane pozostają w prywatnym pliku debug
+i są kopiowane wyłącznie na żądanie. Warunki oświetlenia, nieruchomy obiekt
+i obciążenie innymi aplikacjami nadal deklaruje operator.

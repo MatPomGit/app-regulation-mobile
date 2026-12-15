@@ -31,7 +31,7 @@ import pl.edu.prz.arcadhd.task.EngineeringSignalGatePolicy
 import pl.edu.prz.arcadhd.task.TimedGateStage
 import pl.edu.prz.arcadhd.task.TimedSignalGate
 import pl.edu.prz.arcadhd.ui.AgreementScreen
-import pl.edu.prz.arcadhd.ui.ArcTheme
+import pl.edu.prz.arcadhd.ui.RegulationTheme
 import pl.edu.prz.arcadhd.ui.HomeScreen
 import pl.edu.prz.arcadhd.ui.InstructionsScreen
 import pl.edu.prz.arcadhd.ui.SessionPreviewScreen
@@ -429,7 +429,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         if (allowed()) initializeJournal()
         setContent {
-            ArcAdhdApp(
+            RegulationMobileApp(
                 agreement = agreement,
                 informationPage = informationPage,
                 onInstructions = {
@@ -526,7 +526,7 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-private fun ArcAdhdApp(
+private fun RegulationMobileApp(
     agreement: DemoAgreement?,
     informationPage: String?,
     onInstructions: () -> Unit,
@@ -570,7 +570,7 @@ private fun ArcAdhdApp(
     onReflectionComplete: () -> Unit,
     onExitTimedTask: () -> Unit,
 ) {
-    ArcTheme {
+    RegulationTheme {
         Scaffold { padding ->
             if (informationPage == "instructions") {
                 InstructionsScreen(

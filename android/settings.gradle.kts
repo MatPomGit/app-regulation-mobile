@@ -30,5 +30,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "ArcAdhd"
+rootProject.name = "RegulationMobile"
 include(":app")

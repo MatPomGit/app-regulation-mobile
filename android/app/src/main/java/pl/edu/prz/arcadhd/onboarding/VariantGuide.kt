@@ -66,7 +66,7 @@ object VariantGuides {
             GuideSection("Co zapisuje obecna wersja", listOf(
                 "Signal Gate zapisuje ukończone próby w prywatnej bazie SQLite: techniczny identyfikator przebiegu i próby, regułę, bodziec, rodzaj reakcji, poprawność oraz czasy monotoniczne. Osobno zapisywane są przejścia kontrolera sesji. Rekordy prób nie trafiają do kolejki wysyłki.",
                 "Aplikacja nie zbiera danych uczestnika, obrazu, dźwięku ani EEG i niczego nie wysyła na serwer. Baza nie jest szyfrowana, kopia zapasowa aplikacji jest wyłączona. Nie wpisuj danych osobowych; demonstracja nie ma formularza do ich wpisywania.",
-                "Nowa demonstracja i wycofanie zgody nie usuwają wcześniejszego dziennika. Aby usunąć cały lokalny zapis, użyj ustawień Androida: Aplikacje, ARC-ADHD właściwego wariantu, Pamięć, Wyczyść dane. Usunie to wszystkie demonstracje tego wariantu. Nazwy opcji zależą od telefonu.")),
+                "Nowa demonstracja i wycofanie zgody nie usuwają wcześniejszego dziennika. Aby usunąć cały lokalny zapis, użyj ustawień Androida: Aplikacje, Regulation Mobile właściwego wariantu, Pamięć, Wyczyść dane. Usunie to wszystkie demonstracje tego wariantu. Nazwy opcji zależą od telefonu.")),
             GuideSection("Przerwa, odmowa i pomoc", listOf(
                 "Jeżeli zadanie męczy lub jest nieprzyjemne, wybierz Pauza albo Zatrzymaj. Możesz przerwać bez kary. Dziecko może też powiedzieć opiekunowi „stop” lub „nie chcę”.",
                 "Instrukcja i informacje o zgodzie są dostępne na ekranie głównym. „Wycofaj zgodę” blokuje dalsze podglądy i zatrzymuje bieżącą demonstrację, jeśli zapis jest możliwy. Po zamknięciu procesu aplikacja ponownie prosi o zgodę.",

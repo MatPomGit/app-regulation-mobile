@@ -14,6 +14,30 @@ val researchSigningAvailable = listOf(
     researchKeyPassword,
 ).all { !it.isNullOrBlank() }
 
+// Capture source provenance from this checkout, not from the device or a mutable version label.
+val benchRepoRoot = rootProject.projectDir.parentFile.canonicalFile
+fun benchGit(vararg args: String): String? = runCatching {
+    val command = providers.exec {
+        workingDir(benchRepoRoot)
+        commandLine(listOf("git") + args)
+        isIgnoreExitValue = true
+    }
+    if (command.result.get().exitValue == 0) command.standardOutput.asText.get().trim() else null
+}.getOrNull()
+
+val benchGitRootMatches = benchGit("rev-parse", "--show-toplevel")
+    ?.let { file(it).canonicalFile == benchRepoRoot } == true
+val benchGitSha = if (benchGitRootMatches) {
+    benchGit("rev-parse", "--verify", "HEAD")?.takeIf { it.matches(Regex("[0-9a-f]{40}|[0-9a-f]{64}")) }.orEmpty()
+} else ""
+val benchGitState = if (benchGitSha.isEmpty()) "unknown" else {
+    when (val status = benchGit("status", "--porcelain", "--untracked-files=normal")) {
+        null -> "unknown"
+        "" -> "clean"
+        else -> "dirty"
+    }
+}
+
 android {
     namespace = "pl.edu.prz.arcadhd"
     compileSdk = 37
@@ -43,6 +67,8 @@ android {
 
     buildTypes {
         getByName("debug") {
+            buildConfigField("String", "BENCH_GIT_SHA", "\"$benchGitSha\"")
+            buildConfigField("String", "BENCH_GIT_STATE", "\"$benchGitState\"")
             buildConfigField("boolean", "PARTICIPANT_READY", "false")
         }
 
@@ -65,7 +91,7 @@ android {
             dimension = "study"
             applicationIdSuffix = ".core"
             versionNameSuffix = "-core"
-            resValue("string", "app_name", "ARC-ADHD Podstawowy")
+            resValue("string", "app_name", "Regulation Mobile: Podstawowy")
             buildConfigField("String", "PAPER_ID", "\"P1\"")
             buildConfigField("boolean", "FACIAL_GAZE_ENABLED", "false")
             buildConfigField("boolean", "BILATERAL_AUDIO_ENABLED", "false")
@@ -76,7 +102,7 @@ android {
             dimension = "study"
             applicationIdSuffix = ".facial"
             versionNameSuffix = "-facial"
-            resValue("string", "app_name", "ARC-ADHD Mimika")
+            resValue("string", "app_name", "Regulation Mobile: Mimika")
             buildConfigField("String", "PAPER_ID", "\"P2\"")
             buildConfigField("boolean", "FACIAL_GAZE_ENABLED", "true")
             buildConfigField("boolean", "BILATERAL_AUDIO_ENABLED", "false")
@@ -87,7 +113,7 @@ android {
             dimension = "study"
             applicationIdSuffix = ".bilateral"
             versionNameSuffix = "-bilateral"
-            resValue("string", "app_name", "ARC-ADHD Dźwięk")
+            resValue("string", "app_name", "Regulation Mobile: Dźwięk")
             buildConfigField("String", "PAPER_ID", "\"P3\"")
             buildConfigField("boolean", "FACIAL_GAZE_ENABLED", "false")
             buildConfigField("boolean", "BILATERAL_AUDIO_ENABLED", "true")
@@ -98,7 +124,7 @@ android {
             dimension = "study"
             applicationIdSuffix = ".ar"
             versionNameSuffix = "-ar"
-            resValue("string", "app_name", "ARC-ADHD Ruch i AR")
+            resValue("string", "app_name", "Regulation Mobile: Ruch i AR")
             buildConfigField("String", "PAPER_ID", "\"P4\"")
             buildConfigField("boolean", "FACIAL_GAZE_ENABLED", "false")
             buildConfigField("boolean", "BILATERAL_AUDIO_ENABLED", "false")
@@ -109,7 +135,7 @@ android {
             dimension = "study"
             applicationIdSuffix = ".eeg"
             versionNameSuffix = "-eeg"
-            resValue("string", "app_name", "ARC-ADHD EEG")
+            resValue("string", "app_name", "Regulation Mobile: EEG")
             buildConfigField("String", "PAPER_ID", "\"P5\"")
             buildConfigField("boolean", "FACIAL_GAZE_ENABLED", "false")
             buildConfigField("boolean", "BILATERAL_AUDIO_ENABLED", "false")

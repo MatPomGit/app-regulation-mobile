@@ -1,4 +1,4 @@
-# ARC Regulation Mobile
+# Regulation Mobile
 
 Prototyp aplikacji Android wspierającej badania nad regulacją emocji i funkcjami wykonawczymi. Projekt obejmuje pięć wariantów: podstawowy, mimika, dźwięk, ruch i rozszerzona rzeczywistość oraz EEG.
 

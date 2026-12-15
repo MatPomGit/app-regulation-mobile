@@ -195,7 +195,7 @@ private fun TimedGateContent(
             ) {
                 Box(
                     Modifier.size(96.dp).clearAndSetSemantics {}.background(
-                        if (blue) ArcColors.blue else ArcColors.orange,
+                        if (blue) RegulationColors.blue else RegulationColors.orange,
                         if (blue) CircleShape else RoundedCornerShape(8.dp),
                     ),
                 )
