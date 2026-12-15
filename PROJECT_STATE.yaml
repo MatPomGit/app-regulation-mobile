@@ -2,9 +2,9 @@ schema_version: 1
 template_version: "1.0.0"
 repository_type: app
 component_id: app-regulation-mobile
-programme: ARC-ADHD
+programme: null # Shared application for arc-neuro and arc-xr; no separate programme asserted.
 owner: Mateusz Pomianek
-updated: "2026-11-26"
+updated: "2026-12-15"
 lifecycle: development
 evidence_status: not_run
 device_validation_status: not_run
