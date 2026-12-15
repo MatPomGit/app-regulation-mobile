@@ -1,5 +1,5 @@
 # GitHub Pages: only explicitly curated public content, never docs/.
-site_name: "ARC Regulation Mobile"
+site_name: "Regulation Mobile"
 docs_dir: pages
 theme:
   name: mkdocs
