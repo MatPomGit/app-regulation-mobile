@@ -14,6 +14,30 @@ val researchSigningAvailable = listOf(
     researchKeyPassword,
 ).all { !it.isNullOrBlank() }
 
+// Capture source provenance from this checkout, not from the device or a mutable version label.
+val benchRepoRoot = rootProject.projectDir.parentFile.canonicalFile
+fun benchGit(vararg args: String): String? = runCatching {
+    val command = providers.exec {
+        workingDir(benchRepoRoot)
+        commandLine(listOf("git") + args)
+        isIgnoreExitValue = true
+    }
+    if (command.result.get().exitValue == 0) command.standardOutput.asText.get().trim() else null
+}.getOrNull()
+
+val benchGitRootMatches = benchGit("rev-parse", "--show-toplevel")
+    ?.let { file(it).canonicalFile == benchRepoRoot } == true
+val benchGitSha = if (benchGitRootMatches) {
+    benchGit("rev-parse", "--verify", "HEAD")?.takeIf { it.matches(Regex("[0-9a-f]{40}|[0-9a-f]{64}")) }.orEmpty()
+} else ""
+val benchGitState = if (benchGitSha.isEmpty()) "unknown" else {
+    when (val status = benchGit("status", "--porcelain", "--untracked-files=normal")) {
+        null -> "unknown"
+        "" -> "clean"
+        else -> "dirty"
+    }
+}
+
 android {
     namespace = "pl.edu.prz.arcadhd"
     compileSdk = 37
@@ -43,6 +67,8 @@ android {
 
     buildTypes {
         getByName("debug") {
+            buildConfigField("String", "BENCH_GIT_SHA", "\"$benchGitSha\"")
+            buildConfigField("String", "BENCH_GIT_STATE", "\"$benchGitState\"")
             buildConfigField("boolean", "PARTICIPANT_READY", "false")
         }
 
