@@ -1,0 +1,21 @@
+<resources>
+    <string name="bench_title">ARC-ADHD: próby techniczne</string>
+    <string name="bench_notice">Tylko test techniczny z odpowiedziami syntetycznymi. Bez uczestników. W próbie z kamerą skieruj obiektyw na nieruchomy przedmiot.</string>
+    <string name="bench_p01">P01: pomiar 30 s</string>
+    <string name="bench_ab">P02: bez kamery → z kamerą (AB)</string>
+    <string name="bench_ba">P02: z kamerą → bez kamery (BA)</string>
+    <string name="bench_stop">Zatrzymaj</string>
+    <string name="bench_copy">Kopiuj raport JSON</string>
+    <string name="bench_running">Próba %1$d/%2$d, kamera: %3$s</string>
+    <string name="bench_camera_on">włączona</string>
+    <string name="bench_camera_off">wyłączona</string>
+    <string name="bench_between">Przerwa 5 s przed drugą próbą</string>
+    <string name="bench_running_stimulus">%1$d. %2$s (odpowiedź syntetyczna)</string>
+    <string name="bench_go">GO</string>
+    <string name="bench_nogo">NO-GO</string>
+    <string name="bench_done">Próba zakończona. Raport zapisano lokalnie.</string>
+    <string name="bench_stopped">Próba przerwana. Nie zastąpiono poprzedniego raportu.</string>
+    <string name="bench_camera_error">Nie udało się potwierdzić pracy przedniej kamery. Para jest nieważna.</string>
+    <string name="bench_io_error">Nie udało się zapisać raportu.</string>
+    <string name="bench_clip_label">Dane inżynierskie ARC-ADHD</string>
+</resources>
