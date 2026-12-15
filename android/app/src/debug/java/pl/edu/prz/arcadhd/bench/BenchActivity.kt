@@ -3,9 +3,9 @@ package pl.edu.prz.arcadhd.bench
 import android.Manifest
 import android.app.Activity
 import android.content.ClipData
+import android.content.Intent
 import android.content.ClipboardManager
 import android.content.pm.PackageManager
-import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -51,7 +51,8 @@ class BenchActivity : Activity() {
         val frameDurations = mutableListOf<Long>()
         val trace = BenchTrace(::elapsedMs)
 
-        fun elapsedMs(): Long = (SystemClock.elapsedRealtimeNanos() - requireNotNull(startNs)) / 1_000_000L
+        fun elapsedNs(): Long = SystemClock.elapsedRealtimeNanos() - requireNotNull(startNs)
+        fun elapsedMs(): Long = elapsedNs() / NS_PER_MS
         fun frameP95Ms() = p95(frameDurations)?.div(1_000_000.0)
         fun scheduleP95Ms() = p95(trace.trials.map { it.startedMs - it.plannedMs })
     }
@@ -73,6 +74,14 @@ class BenchActivity : Activity() {
         if (BuildConfig.FACIAL_GAZE_ENABLED) {
             startButtons += button(R.string.bench_ab) { requestRun(listOf(false, true)) }
             startButtons += button(R.string.bench_ba) { requestRun(listOf(true, false)) }
+        }
+        if (BuildConfig.BILATERAL_AUDIO_ENABLED || BuildConfig.EMBODIED_AR_ENABLED || BuildConfig.EEG_ENABLED) {
+            startButtons += button(R.string.bench_optional_module) {
+                val intent = if (BuildConfig.BILATERAL_AUDIO_ENABLED) {
+                    Intent().setClassName(this, "pl.edu.prz.arcadhd.bench.AudioBenchActivity")
+                } else Intent(this, ModuleBenchActivity::class.java)
+                startActivity(intent)
+            }
         }
         stop = button(R.string.bench_stop) { abort(R.string.bench_stopped) }
         copy = button(R.string.bench_copy) {
@@ -174,25 +183,35 @@ class BenchActivity : Activity() {
             }
         }.also { window.addOnFrameMetricsAvailableListener(it, handler) }
         showTrial(run, 0)
-        handler.postDelayed({ if (active === run) finishCondition(run) }, HORIZON_MS)
+        atDeadline(run, HORIZON_MS * NS_PER_MS) { finishCondition(run) }
+    }
+
+    /** Handler is only a wake-up mechanism; elapsedRealtimeNanos is the timing authority. */
+    private fun atDeadline(run: Run, deadlineNs: Long, action: () -> Unit) {
+        if (active !== run) return
+        val delayMs = benchDeadlineDelayMs(run.elapsedNs(), deadlineNs)
+        if (delayMs == 0L) action()
+        else handler.postDelayed({ atDeadline(run, deadlineNs, action) }, delayMs)
     }
 
     private fun showTrial(run: Run, index: Int) {
         if (active !== run || index >= TRIALS) return
-        val shown = run.elapsedMs()
-        if (shown + RESPONSE_MS >= HORIZON_MS) return
+        val shownNs = run.elapsedNs()
+        val closeDeadlineNs = shownNs + RESPONSE_MS * NS_PER_MS
+        if (closeDeadlineNs >= HORIZON_MS * NS_PER_MS) return
         val label = getString(if (index % 2 == 0) R.string.bench_go else R.string.bench_nogo)
         stimulus.text = getString(R.string.bench_running_stimulus, index + 1, label)
-        val startNs = SystemClock.elapsedRealtimeNanos()
-        handler.postDelayed({
-            if (active !== run) return@postDelayed
-            val closed = run.elapsedMs()
+        val startNs = requireNotNull(run.startNs) + shownNs
+        atDeadline(run, closeDeadlineNs) {
+            val closedNs = run.elapsedNs()
             val frameNs = run.lastCameraNs
-            run.trace.close(index, shown, closed, run.cameraOn && frameNs != null && frameNs >= startNs)
             stimulus.text = ""
-            val nextMs = maxOf((index + 1) * CADENCE_MS, closed + CADENCE_MS - RESPONSE_MS)
-            handler.postDelayed({ showTrial(run, index + 1) }, (nextMs - run.elapsedMs()).coerceAtLeast(0))
-        }, RESPONSE_MS)
+            run.trace.close(index, shownNs / NS_PER_MS, closedNs / NS_PER_MS,
+                run.cameraOn && frameNs != null && frameNs >= startNs)
+            if (index + 1 < TRIALS) {
+                atDeadline(run, benchNextTrialDeadlineNs(index + 1, closedNs)) { showTrial(run, index + 1) }
+            }
+        }
     }
 
     private fun finishCondition(run: Run) {
@@ -212,19 +231,10 @@ class BenchActivity : Activity() {
         running = false
         val on = results.find { it.cameraOn }
         val cameraOff = results.first { !it.cameraOn }
-        val comparable = on != null && results.all { it.trace.trials.size == TRIALS } &&
+        val comparable = on != null && results.all { it.trace.trials.size == TRIALS && it.trace.completeGaps } &&
             cameraOff.frameCallbacksLost == 0 && on.frameCallbacksLost == 0 &&
             cameraOff.frameDurations.isNotEmpty() && on.frameDurations.isNotEmpty()
-        val json = JSONObject().apply {
-            put("schema", 1)
-            put("engineering_fixture_not_participant_data", true)
-            put("build", BuildConfig.VERSION_NAME)
-            put("device", metadataJson(benchDeviceMetadata(
-                Build.MANUFACTURER, Build.MODEL, Build.VERSION.RELEASE, Build.VERSION.SDK_INT,
-            )))
-            put("build_provenance", metadataJson(benchBuildProvenance(
-                BuildConfig.BENCH_GIT_SHA, BuildConfig.BENCH_GIT_STATE, BuildConfig.VERSION_CODE,
-            )))
+        val json = benchReportHeader().apply {
             put("order", if (order.size == 1) "P01" else if (order.first()) "BA" else "AB")
             put("horizon_ms", HORIZON_MS)
             put("scenario", "rule_b_alternating_synthetic_overlap_1500_500_v1")
@@ -249,10 +259,6 @@ class BenchActivity : Activity() {
         updateButtons()
     }
 
-    private fun metadataJson(values: Map<String, Any?>) = JSONObject().apply {
-        values.forEach { (key, value) -> put(key, value ?: JSONObject.NULL) }
-    }
-
     private fun runJson(run: Run) = JSONObject().apply {
         val trials = run.trace.trials
         val usable = trials.count { it.cameraUsable }
@@ -265,6 +271,8 @@ class BenchActivity : Activity() {
         put("frame_p95_ms", run.frameP95Ms() ?: JSONObject.NULL)
         put("schedule_abs_p95_ms", run.scheduleP95Ms() ?: JSONObject.NULL)
         put("valid_closed_trials", trials.size)
+        put("minimum_inter_trial_gap_ms", run.trace.minimumGapMs ?: JSONObject.NULL)
+        put("all_inter_trial_gaps_meet_minimum", run.trace.completeGaps)
         put("monitoring_start_ms", 0)
         put("actual_close_ms", run.closeMs ?: JSONObject.NULL)
         put("third_computable_update_ms", run.trace.thirdUpdateMs ?: JSONObject.NULL)

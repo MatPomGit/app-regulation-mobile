@@ -50,10 +50,10 @@ ARCore is isolated behind an optional module. Failure or absence of ARCore must 
 ## P03 stereo-audio engineering adapter
 
 The optional `src/bilateral/` source set contains deterministic stereo PCM
-generation, a pure Kotlin fail-closed route policy and an unconnected
-`AudioTrack` bench adapter. Neither Core nor shared session logic references
+generation, a pure Kotlin fail-closed route policy and an `AudioTrack` bench adapter connected only to the bilateralDebug
+operator diagnostics. Neither Core nor shared session logic references
 it. No participant-facing playback, calibrated SPL or hardware stop-latency
-claim exists. See `manuscripts/03-bilateral-audio/README.md`.
+claim exists. See [debug benchmarks](README.md#próby-stanowiskowe-p03p05-tylko-debug).
 
 ## Wearables
 
@@ -88,3 +88,5 @@ This is separate from the fixed Signal Gate preview. The explorer simulates
 external service decisions and must not be connected to participant collection
 until qualification, eligibility, recovery scoring and participant storage/export
 contracts are implemented and validated. See [PERSISTENCE.md](PERSISTENCE.md).
+
+Debug-only P04 probes rear-camera callback and IMU timing; P05 probes BLE advertisement discovery on API 31+. These do not implement ARCore or EEG acquisition. Reports share the debug device/build metadata allowlist and remain separate from the participant journal.
