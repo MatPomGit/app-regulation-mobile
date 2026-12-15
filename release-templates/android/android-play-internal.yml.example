@@ -143,7 +143,7 @@ jobs:
           done
           [ "$missing" -eq 0 ] || exit 2
 
-          keystore_path="${RUNNER_TEMP}/arc-adhd-research.jks"
+          keystore_path="${RUNNER_TEMP}/regulation-mobile-research.jks"
           printf '%s' "$KEYSTORE_B64" | base64 --decode > "$keystore_path"
           chmod 600 "$keystore_path"
           echo "ARC_ADHD_KEYSTORE_PATH=$keystore_path" >> "$GITHUB_ENV"

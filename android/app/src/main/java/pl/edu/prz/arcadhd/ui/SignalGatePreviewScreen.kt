@@ -84,7 +84,7 @@ fun SignalGatePreviewScreen(
                     verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     // Label outside the shape scales freely; the decorative shape is not read twice.
                     Box(Modifier.size(96.dp).clearAndSetSemantics {}.background(
-                        if (blue) ArcColors.blue else ArcColors.orange,
+                        if (blue) RegulationColors.blue else RegulationColors.orange,
                         if (blue) CircleShape else RoundedCornerShape(8.dp),
                     ))
                     Text(if (blue) "Niebieski okrąg" else "Pomarańczowy kwadrat",

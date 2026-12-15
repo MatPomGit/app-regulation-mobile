@@ -136,7 +136,7 @@ jobs:
             fi
           done
           [ "$missing" -eq 0 ] || exit 2
-          keystore_path="${RUNNER_TEMP}/arc-adhd-research.jks"
+          keystore_path="${RUNNER_TEMP}/regulation-mobile-research.jks"
           printf '%s' "$KEYSTORE_B64" | base64 --decode > "$keystore_path"
           chmod 600 "$keystore_path"
           echo "ARC_ADHD_KEYSTORE_PATH=$keystore_path" >> "$GITHUB_ENV"
@@ -208,7 +208,7 @@ jobs:
             flavor_dir="$(basename "$(dirname "$(dirname "$apk")")")"
             flavor="${flavor_dir%ResearchRelease}"
             flavor="${flavor%Debug}"
-            cp "$apk" "dist/arc-adhd-${flavor}-${build_label}-${short_sha}.apk"
+            cp "$apk" "dist/regulation-mobile-${flavor}-${build_label}-${short_sha}.apk"
           done < <(find android/app/build/outputs/apk -type f -name "$pattern" | sort)
 
           test -n "$(find dist -type f -name '*.apk' -print -quit)"
@@ -239,7 +239,7 @@ jobs:
       - name: Upload APK artifacts
         uses: actions/upload-artifact@v7
         with:
-          name: "arc-adhd-${{ inputs.variant }}-${{ inputs.build_type }}-${{ github.run_number }}"
+          name: "regulation-mobile-${{ inputs.variant }}-${{ inputs.build_type }}-${{ github.run_number }}"
           path: |
             dist/*.apk
             dist/SHA256SUMS.txt
@@ -255,7 +255,7 @@ jobs:
         with:
           tag_name: ${{ inputs.release_tag }}
           target_commitish: ${{ github.sha }}
-          name: "ARC-ADHD Android ${{ inputs.version_name }} technical prerelease"
+          name: "Regulation Mobile Android ${{ inputs.version_name }} technical prerelease"
           prerelease: true
           body: |
             Technical Android prerelease for repository state ${{ github.sha }}.

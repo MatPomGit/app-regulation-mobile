@@ -65,8 +65,8 @@ jobs:
             aab="$(find android/app/build/outputs/bundle -type f -iname "*${flavor}*debug*.aab" | head -1)"
             [ -n "$apk" ] || { echo "::error::Missing APK for $flavor"; exit 3; }
             [ -n "$aab" ] || { echo "::error::Missing AAB for $flavor"; exit 3; }
-            cp "$apk" "dist/arc-adhd-${flavor}-${ARC_ADHD_VERSION_NAME}.apk"
-            cp "$aab" "dist/arc-adhd-${flavor}-${ARC_ADHD_VERSION_NAME}.aab"
+            cp "$apk" "dist/regulation-mobile-${flavor}-${ARC_ADHD_VERSION_NAME}.apk"
+            cp "$aab" "dist/regulation-mobile-${flavor}-${ARC_ADHD_VERSION_NAME}.aab"
           done
 
           cat > dist/PACKAGE_MAPPING.csv <<EOF
@@ -79,7 +79,7 @@ jobs:
           EOF
 
           cat > dist/PLAY_CONSOLE_INSTRUCTION.txt <<EOF
-          ARC-ADHD Google Play technical test package
+          Regulation Mobile Google Play technical test package
 
           versionName: ${ARC_ADHD_VERSION_NAME}
           versionCode: ${ARC_ADHD_VERSION_CODE}
@@ -123,10 +123,10 @@ jobs:
         with:
           tag_name: android-play-share-v0.1.0-${{ github.run_number }}
           target_commitish: ${{ github.sha }}
-          name: "ARC-ADHD Play internal sharing ${{ env.ARC_ADHD_VERSION_NAME }}"
+          name: "Regulation Mobile Play internal sharing ${{ env.ARC_ADHD_VERSION_NAME }}"
           prerelease: true
           body: |
-            Technical ARC-ADHD package for Google Play Internal App Sharing.
+            Technical Regulation Mobile package for Google Play Internal App Sharing.
             Contains five AAB files, five APK files, package mapping, checksums and upload instructions.
             These debug-signed artifacts are not the upload-key release for normal testing or production tracks.
             participant_ready=false.

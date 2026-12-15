@@ -32,7 +32,7 @@ and participant wording still require their own content/design qualification.
 
 ## Automated verification
 
-ArcContrastTest checks actual light/dark tokens: normal text pairs >= 4.5:1,
+RegulationContrastTest checks actual light/dark tokens: normal text pairs >= 4.5:1,
 outline and both stimulus fills against surfaces >= 3:1. It covers primary,
 secondary, status/error containers, background and surface text. Disabled control
 opacity and rendered edge antialiasing are outside this token check. Existing
