@@ -1,4 +1,4 @@
-# ARC-ADHD native Android application
+# ARC Regulation Mobile native Android application
 
 Status: canonical implementation scaffold with an interactive Signal Gate engineering preview. It is not a participant-ready research build.
 
@@ -164,7 +164,7 @@ children has not been measured; the linked older APK does not include them.
 
 Zbuduj i zainstaluj wariant `coreDebug` (P01) albo `facialDebug` (P01 i P02):
 `gradle :app:installCoreDebug :app:installFacialDebug` z katalogu `android/` na jednym telefonie.
-Uruchom ikonę **ARC-ADHD: próby techniczne**. Do P02 używaj tylko wariantu facial
+Uruchom ikonę **ARC Regulation Mobile: próby techniczne**. Do P02 używaj tylko wariantu facial
 i tej samej wersji na tym samym telefonie. Wykonaj osobno AB i BA, najlepiej
 przy tym samym oświetleniu, odświeżaniu i obciążeniu. Skieruj przednią kamerę
 na nieruchomy przedmiot. Kamera włącza się tylko po wyborze P02 i zgodzie
@@ -198,7 +198,7 @@ nie zamraża protokołu, nie ustala progów kwalifikacji i nie działa w release
 
 Eksport JSON schema 1 zachowuje dotychczasowe pola i dodaje `device`
 (producent, model, wersja Androida i SDK), `build_provenance` (versionCode,
-Git SHA oraz stan checkoutu clean/dirty/unknown) i w każdej próbie
+Git SHA oraz stan checkoutu clean/dirty/unknown) i w każdym przebiegu pomiarowym
 `display_refresh_hz_start` oraz `display_refresh_hz_end`. Odświeżanie
 to dwa odczyty trybu ekranu, nie rzeczywiste FPS ani monitoring ciągły.
 Brak wartości jest zapisywany jako JSON null. Git jest odczytywany przy
