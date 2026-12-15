@@ -5,6 +5,7 @@ import android.app.Activity
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -45,6 +46,8 @@ class BenchActivity : Activity() {
         var usableFrames = 0
         var resolution: String? = null
         var frameCallbacksLost = 0
+        var refreshHzStart: Double? = null
+        var refreshHzEnd: Double? = null
         val frameDurations = mutableListOf<Long>()
         val trace = BenchTrace(::elapsedMs)
 
@@ -158,7 +161,10 @@ class BenchActivity : Activity() {
         }
     }
 
+    private fun displayRefreshHz(): Double? = benchRefreshHz(window.decorView.display?.refreshRate)
+
     private fun startTrace(run: Run) {
+        run.refreshHzStart = displayRefreshHz()
         run.startNs = SystemClock.elapsedRealtimeNanos()
         frameListener = Window.OnFrameMetricsAvailableListener { _, metrics, lost ->
             if (active === run && run.elapsedMs() < HORIZON_MS) {
@@ -195,6 +201,7 @@ class BenchActivity : Activity() {
             return
         }
         run.closeMs = run.elapsedMs()
+        run.refreshHzEnd = displayRefreshHz()
         results.add(run)
         cleanup()
         if (results.size != order.size) {
@@ -212,6 +219,12 @@ class BenchActivity : Activity() {
             put("schema", 1)
             put("engineering_fixture_not_participant_data", true)
             put("build", BuildConfig.VERSION_NAME)
+            put("device", metadataJson(benchDeviceMetadata(
+                Build.MANUFACTURER, Build.MODEL, Build.VERSION.RELEASE, Build.VERSION.SDK_INT,
+            )))
+            put("build_provenance", metadataJson(benchBuildProvenance(
+                BuildConfig.BENCH_GIT_SHA, BuildConfig.BENCH_GIT_STATE, BuildConfig.VERSION_CODE,
+            )))
             put("order", if (order.size == 1) "P01" else if (order.first()) "BA" else "AB")
             put("horizon_ms", HORIZON_MS)
             put("scenario", "rule_b_alternating_synthetic_overlap_1500_500_v1")
@@ -236,11 +249,17 @@ class BenchActivity : Activity() {
         updateButtons()
     }
 
+    private fun metadataJson(values: Map<String, Any?>) = JSONObject().apply {
+        values.forEach { (key, value) -> put(key, value ?: JSONObject.NULL) }
+    }
+
     private fun runJson(run: Run) = JSONObject().apply {
         val trials = run.trace.trials
         val usable = trials.count { it.cameraUsable }
         put("camera_on", run.cameraOn)
         put("camera_resolution", run.resolution ?: JSONObject.NULL)
+        put("display_refresh_hz_start", run.refreshHzStart ?: JSONObject.NULL)
+        put("display_refresh_hz_end", run.refreshHzEnd ?: JSONObject.NULL)
         put("frame_metrics_samples", run.frameDurations.size)
         put("frame_metrics_delivery_drops", run.frameCallbacksLost)
         put("frame_p95_ms", run.frameP95Ms() ?: JSONObject.NULL)
