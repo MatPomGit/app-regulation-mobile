@@ -1,4 +1,4 @@
-# Dokumentacja ARC Regulation Mobile
+# Dokumentacja Regulation Mobile
 
 Prototyp inżynierski Android, pięć wariantów. Nie jest wyrobem medycznym ani zatwierdzonym narzędziem badawczym.
 
