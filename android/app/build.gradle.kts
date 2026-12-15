@@ -91,7 +91,7 @@ android {
             dimension = "study"
             applicationIdSuffix = ".core"
             versionNameSuffix = "-core"
-            resValue("string", "app_name", "ARC-ADHD Podstawowy")
+            resValue("string", "app_name", "ARC Regulation Mobile: Podstawowy")
             buildConfigField("String", "PAPER_ID", "\"P1\"")
             buildConfigField("boolean", "FACIAL_GAZE_ENABLED", "false")
             buildConfigField("boolean", "BILATERAL_AUDIO_ENABLED", "false")
@@ -102,7 +102,7 @@ android {
             dimension = "study"
             applicationIdSuffix = ".facial"
             versionNameSuffix = "-facial"
-            resValue("string", "app_name", "ARC-ADHD Mimika")
+            resValue("string", "app_name", "ARC Regulation Mobile: Mimika")
             buildConfigField("String", "PAPER_ID", "\"P2\"")
             buildConfigField("boolean", "FACIAL_GAZE_ENABLED", "true")
             buildConfigField("boolean", "BILATERAL_AUDIO_ENABLED", "false")
@@ -113,7 +113,7 @@ android {
             dimension = "study"
             applicationIdSuffix = ".bilateral"
             versionNameSuffix = "-bilateral"
-            resValue("string", "app_name", "ARC-ADHD Dźwięk")
+            resValue("string", "app_name", "ARC Regulation Mobile: Dźwięk")
             buildConfigField("String", "PAPER_ID", "\"P3\"")
             buildConfigField("boolean", "FACIAL_GAZE_ENABLED", "false")
             buildConfigField("boolean", "BILATERAL_AUDIO_ENABLED", "true")
@@ -124,7 +124,7 @@ android {
             dimension = "study"
             applicationIdSuffix = ".ar"
             versionNameSuffix = "-ar"
-            resValue("string", "app_name", "ARC-ADHD Ruch i AR")
+            resValue("string", "app_name", "ARC Regulation Mobile: Ruch i AR")
             buildConfigField("String", "PAPER_ID", "\"P4\"")
             buildConfigField("boolean", "FACIAL_GAZE_ENABLED", "false")
             buildConfigField("boolean", "BILATERAL_AUDIO_ENABLED", "false")
@@ -135,7 +135,7 @@ android {
             dimension = "study"
             applicationIdSuffix = ".eeg"
             versionNameSuffix = "-eeg"
-            resValue("string", "app_name", "ARC-ADHD EEG")
+            resValue("string", "app_name", "ARC Regulation Mobile: EEG")
             buildConfigField("String", "PAPER_ID", "\"P5\"")
             buildConfigField("boolean", "FACIAL_GAZE_ENABLED", "false")
             buildConfigField("boolean", "BILATERAL_AUDIO_ENABLED", "false")
