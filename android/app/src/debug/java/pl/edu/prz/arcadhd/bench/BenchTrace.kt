@@ -10,6 +10,18 @@ internal const val HORIZON_MS = 30_000L
 internal const val RESPONSE_MS = 1_500L
 internal const val CADENCE_MS = 2_000L
 internal const val TRIALS = 12
+internal const val NS_PER_MS = 1_000_000L
+internal const val MIN_GAP_MS = CADENCE_MS - RESPONSE_MS
+
+/** Ceiling in milliseconds: a fractional positive remainder never becomes an immediate callback. */
+internal fun benchDeadlineDelayMs(nowNs: Long, deadlineNs: Long): Long {
+    if (nowNs >= deadlineNs) return 0L
+    val remaining = deadlineNs - nowNs
+    return remaining / NS_PER_MS + if (remaining % NS_PER_MS == 0L) 0L else 1L
+}
+
+internal fun benchNextTrialDeadlineNs(index: Int, closedNs: Long): Long =
+    maxOf(index * CADENCE_MS * NS_PER_MS, closedNs + MIN_GAP_MS * NS_PER_MS)
 
 internal data class BenchTrial(
     val index: Int,
@@ -29,6 +41,7 @@ internal class BenchTrace(private val nowMs: () -> Long) {
         val plannedMs = index * CADENCE_MS
         require(index == recorded.size && index < TRIALS)
         require(startedMs >= plannedMs && closedMs >= startedMs + RESPONSE_MS)
+        require(recorded.lastOrNull()?.let { startedMs - it.closedMs >= MIN_GAP_MS } ?: true)
         if (closedMs >= HORIZON_MS) return
         val score = if (index >= 7) {
             // Fixed matched Rule B engineering fixture: eight alternating correct synthetic trials.
@@ -36,6 +49,12 @@ internal class BenchTrace(private val nowMs: () -> Long) {
         } else null
         recorded += BenchTrial(index, plannedMs, startedMs, closedMs, score?.let { nowMs() }, cameraUsable)
     }
+
+    val minimumGapMs: Long?
+        get() = recorded.zipWithNext { a, b -> b.startedMs - a.closedMs }.minOrNull()
+
+    val completeGaps: Boolean
+        get() = recorded.size == TRIALS && (minimumGapMs ?: -1L) >= MIN_GAP_MS
 
     val thirdUpdateMs: Long?
         get() = recorded.mapNotNull { it.computedMs }.getOrNull(2)

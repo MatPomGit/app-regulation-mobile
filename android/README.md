@@ -175,7 +175,12 @@ systemowej; zamyka się po próbie, zatrzymaniu, błędzie lub wyjściu z ekranu
   Nie dotykaj bodźców: odpowiedzi są syntetyczne. Dopasowana referencja
   inżynierska zasila istniejący scorer B. Raport zapisuje czasy rozpoczęcia,
   zamknięcia i uzyskania wyniku oraz odrębny warunek trzeciej aktualizacji
-  przed 30 s. Czas startu to znacznik programowy, nie fizyczny onset ekranu.
+  przed 30 s. Czas startu to znacznik programowy, nie fizyczny onset ekranu. Deadline odpowiedzi, przerwy i horyzontu jest
+  sprawdzany na zegarze monotonicznym w nanosekundach po każdym wybudzeniu
+  Handlera; przedwczesne wybudzenie ponawia oczekiwanie. Raport dodaje
+  `minimum_inter_trial_gap_ms` oraz `all_inter_trial_gaps_meet_minimum`;
+  porównanie P02 wymaga 12 prób z co najmniej 500 ms przerwą. Nie jest to
+  potwierdzenie fizycznego czasu prezentacji bodźców.
 - **P02:** ten sam scenariusz i zegar dla kamery wyłączonej i włączonej.
   Raportuje p95 z `FrameMetrics.TOTAL_DURATION`, p95 bezwzględnego odchylenia
   programowego startu i pokrycie: zamknięte okazje z co najmniej jedną
