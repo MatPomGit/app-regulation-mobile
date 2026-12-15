@@ -211,3 +211,30 @@ Metadane nie wymagają dodatkowych uprawnień, nie obejmują numeru seryjnego,
 IMEI, Android ID ani lokalizacji. Dane pozostają w prywatnym pliku debug
 i są kopiowane wyłącznie na żądanie. Warunki oświetlenia, nieruchomy obiekt
 i obciążenie innymi aplikacjami nadal deklaruje operator.
+
+### Próby stanowiskowe P03–P05 (tylko debug)
+
+Zainstaluj odpowiedni wariant: `bilateralDebug`, `embodiedArDebug` lub `eegDebug`.
+W ikonie **Regulation Mobile: próby techniczne** wybierz próbę modułu.
+Każdy raport zawiera metadane urządzenia i kompilacji, wynik techniczny oraz
+jawne ograniczenia; zapis atomowy do `regulation-mobile-module-engineering.json`
+w prywatnym katalogu. Kopiuj po każdej próbie. Stop lub utrata aktywności
+anuluje próbę bez zastępowania poprzedniego raportu.
+
+- P03: słuchawki odłożone, minimalna głośność, bez uczestników. Kontrola
+  cyfrowej alternacji, dopasowania energii i ciszy; dwa odtworzenia 2 s
+  (alternating/matched) przez istniejący adapter AudioTrack z kontrolą trasy.
+  Liczba przekazanych ramek nie potwierdza akustycznego onset, SPL, izolacji
+  kanałów ani stop-latency. Nie uruchamiaj na uszach.
+- P04: 10 s IMU (akcelerometr, żyroskop) i tylnej kamery skierowanej na
+  nieruchomy przedmiot. Liczebności i odstępy monotonicznych callbacków,
+  rozdzielczość kamery; brak zapisu obrazów i surowych wartości IMU.
+  ARCore, kotwice i jakość śledzenia pozostają NOT_RUN.
+- P05: Android 12+ i zgoda Nearby devices, własne Muse w trybie wykrywalnym.
+  10 s skanu BLE; liczba callbacków z nazwą reklamowaną zaczynającą się od
+  Muse, nie liczba urządzeń i nie uwierzytelnienie. Bez nazw, MAC, RSSI
+  i lokalizacji w raporcie. Android 8–11: NOT_RUN bez uprawnienia lokalizacji.
+  Połączenie GATT, synchronizacja i akwizycja EEG pozostają NOT_RUN.
+
+PASS dotyczy wyłącznie opisanej próby technicznej, nie kwalifikacji badawczej.
+Wyniki sprzętowe P03–P05 pozostają NOT_RUN do wykonania na urządzeniu.

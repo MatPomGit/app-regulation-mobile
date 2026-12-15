@@ -21,6 +21,7 @@ internal class BenchCamera(
     private val handler: Handler,
     private val onFrame: (Long) -> Unit,
     private val onFailure: () -> Unit,
+    private val lensFacing: Int = CameraCharacteristics.LENS_FACING_FRONT,
 ) : AutoCloseable {
     private var reader: ImageReader? = null
     private var device: CameraDevice? = null
@@ -39,7 +40,7 @@ internal class BenchCamera(
             val manager = context.getSystemService(CameraManager::class.java) ?: return fail()
             val cameraId = manager.cameraIdList.firstOrNull {
                 manager.getCameraCharacteristics(it).get(CameraCharacteristics.LENS_FACING) ==
-                    CameraCharacteristics.LENS_FACING_FRONT
+                    lensFacing
             } ?: return fail()
             val size = manager.getCameraCharacteristics(cameraId)
                 .get(CameraCharacteristics.SCALER_STREAM_CONFIGURATION_MAP)

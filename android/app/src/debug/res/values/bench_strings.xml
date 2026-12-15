@@ -18,4 +18,5 @@
     <string name="bench_camera_error">Nie udało się potwierdzić pracy przedniej kamery. Para jest nieważna.</string>
     <string name="bench_io_error">Nie udało się zapisać raportu.</string>
     <string name="bench_clip_label">Dane inżynierskie Regulation Mobile</string>
+    <string name="bench_optional_module">Próba techniczna modułu P03/P04/P05</string>
 </resources>

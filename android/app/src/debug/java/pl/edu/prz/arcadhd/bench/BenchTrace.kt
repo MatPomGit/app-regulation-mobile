@@ -52,3 +52,39 @@ internal fun p95(values: List<Long>): Double? {
 
 internal fun difference(on: Double?, off: Double?): Double? =
     if (on != null && off != null) on - off else null
+
+/** Bounded online count of timestamps, without raw sensor values or traces. */
+internal class BenchIntervals {
+    private var last: Long? = null
+    private var sumNs = 0.0
+    private var maxNs = 0L
+    private var intervals = 0L
+    private var count = 0L
+    private var invalid = 0L
+
+    fun add(ns: Long) {
+        count++
+        val previous = last
+        if (ns < 0 || (previous != null && ns <= previous)) {
+            invalid++
+            return
+        }
+        if (previous != null) {
+            val gap = ns - previous
+            intervals++
+            sumNs += gap.toDouble()
+            maxNs = maxOf(maxNs, gap)
+        }
+        last = ns
+    }
+
+    val usable: Boolean get() = intervals > 0 && invalid == 0L
+
+    fun summary(): Map<String, Any?> = mapOf(
+        "callback_count" to count,
+        "non_monotonic_or_invalid" to invalid,
+        "interval_count" to intervals,
+        "mean_interval_ms" to if (intervals > 0) sumNs / intervals / 1_000_000.0 else null,
+        "max_interval_ms" to if (intervals > 0) maxNs / 1_000_000.0 else null,
+    )
+}
