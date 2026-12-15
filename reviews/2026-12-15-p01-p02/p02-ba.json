@@ -1,0 +1,241 @@
+{
+  "schema": 1,
+  "engineering_fixture_not_participant_data": true,
+  "build": "0.1.0-dev-facial",
+  "order": "BA",
+  "horizon_ms": 30000,
+  "scenario": "rule_b_alternating_synthetic_overlap_1500_500_v1",
+  "runs": [
+    {
+      "camera_on": true,
+      "camera_resolution": "640x480",
+      "frame_metrics_samples": 24,
+      "frame_metrics_delivery_drops": 0,
+      "frame_p95_ms": 14.188749,
+      "schedule_abs_p95_ms": 16,
+      "valid_closed_trials": 12,
+      "monitoring_start_ms": 0,
+      "actual_close_ms": 30001,
+      "third_computable_update_ms": 19514,
+      "third_update_strictly_before_horizon": true,
+      "camera_engineering_usable_trials": 12,
+      "camera_engineering_eligible_trials": 12,
+      "camera_engineering_coverage": 1,
+      "trials": [
+        {
+          "index": 0,
+          "planned_ms": 0,
+          "start_ms": 0,
+          "close_ms": 1501,
+          "update_available_ms": null,
+          "camera_engineering_usable": true
+        },
+        {
+          "index": 1,
+          "planned_ms": 2000,
+          "start_ms": 2001,
+          "close_ms": 3503,
+          "update_available_ms": null,
+          "camera_engineering_usable": true
+        },
+        {
+          "index": 2,
+          "planned_ms": 4000,
+          "start_ms": 4003,
+          "close_ms": 5504,
+          "update_available_ms": null,
+          "camera_engineering_usable": true
+        },
+        {
+          "index": 3,
+          "planned_ms": 6000,
+          "start_ms": 6003,
+          "close_ms": 7506,
+          "update_available_ms": null,
+          "camera_engineering_usable": true
+        },
+        {
+          "index": 4,
+          "planned_ms": 8000,
+          "start_ms": 8007,
+          "close_ms": 9508,
+          "update_available_ms": null,
+          "camera_engineering_usable": true
+        },
+        {
+          "index": 5,
+          "planned_ms": 10000,
+          "start_ms": 10008,
+          "close_ms": 11509,
+          "update_available_ms": null,
+          "camera_engineering_usable": true
+        },
+        {
+          "index": 6,
+          "planned_ms": 12000,
+          "start_ms": 12009,
+          "close_ms": 13510,
+          "update_available_ms": null,
+          "camera_engineering_usable": true
+        },
+        {
+          "index": 7,
+          "planned_ms": 14000,
+          "start_ms": 14009,
+          "close_ms": 15511,
+          "update_available_ms": 15511,
+          "camera_engineering_usable": true
+        },
+        {
+          "index": 8,
+          "planned_ms": 16000,
+          "start_ms": 16012,
+          "close_ms": 17513,
+          "update_available_ms": 17513,
+          "camera_engineering_usable": true
+        },
+        {
+          "index": 9,
+          "planned_ms": 18000,
+          "start_ms": 18014,
+          "close_ms": 19514,
+          "update_available_ms": 19514,
+          "camera_engineering_usable": true
+        },
+        {
+          "index": 10,
+          "planned_ms": 20000,
+          "start_ms": 20014,
+          "close_ms": 21515,
+          "update_available_ms": 21515,
+          "camera_engineering_usable": true
+        },
+        {
+          "index": 11,
+          "planned_ms": 22000,
+          "start_ms": 22016,
+          "close_ms": 23517,
+          "update_available_ms": 23518,
+          "camera_engineering_usable": true
+        }
+      ]
+    },
+    {
+      "camera_on": false,
+      "camera_resolution": null,
+      "frame_metrics_samples": 24,
+      "frame_metrics_delivery_drops": 0,
+      "frame_p95_ms": 13.651329,
+      "schedule_abs_p95_ms": 48,
+      "valid_closed_trials": 12,
+      "monitoring_start_ms": 0,
+      "actual_close_ms": 30005,
+      "third_computable_update_ms": 19542,
+      "third_update_strictly_before_horizon": true,
+      "camera_engineering_usable_trials": 0,
+      "camera_engineering_eligible_trials": 0,
+      "camera_engineering_coverage": null,
+      "trials": [
+        {
+          "index": 0,
+          "planned_ms": 0,
+          "start_ms": 0,
+          "close_ms": 1503,
+          "update_available_ms": null,
+          "camera_engineering_usable": false
+        },
+        {
+          "index": 1,
+          "planned_ms": 2000,
+          "start_ms": 2004,
+          "close_ms": 3507,
+          "update_available_ms": null,
+          "camera_engineering_usable": false
+        },
+        {
+          "index": 2,
+          "planned_ms": 4000,
+          "start_ms": 4008,
+          "close_ms": 5511,
+          "update_available_ms": null,
+          "camera_engineering_usable": false
+        },
+        {
+          "index": 3,
+          "planned_ms": 6000,
+          "start_ms": 6012,
+          "close_ms": 7515,
+          "update_available_ms": null,
+          "camera_engineering_usable": false
+        },
+        {
+          "index": 4,
+          "planned_ms": 8000,
+          "start_ms": 8016,
+          "close_ms": 9519,
+          "update_available_ms": null,
+          "camera_engineering_usable": false
+        },
+        {
+          "index": 5,
+          "planned_ms": 10000,
+          "start_ms": 10020,
+          "close_ms": 11524,
+          "update_available_ms": null,
+          "camera_engineering_usable": false
+        },
+        {
+          "index": 6,
+          "planned_ms": 12000,
+          "start_ms": 12025,
+          "close_ms": 13530,
+          "update_available_ms": null,
+          "camera_engineering_usable": false
+        },
+        {
+          "index": 7,
+          "planned_ms": 14000,
+          "start_ms": 14031,
+          "close_ms": 15534,
+          "update_available_ms": 15534,
+          "camera_engineering_usable": false
+        },
+        {
+          "index": 8,
+          "planned_ms": 16000,
+          "start_ms": 16035,
+          "close_ms": 17538,
+          "update_available_ms": 17538,
+          "camera_engineering_usable": false
+        },
+        {
+          "index": 9,
+          "planned_ms": 18000,
+          "start_ms": 18039,
+          "close_ms": 19542,
+          "update_available_ms": 19542,
+          "camera_engineering_usable": false
+        },
+        {
+          "index": 10,
+          "planned_ms": 20000,
+          "start_ms": 20044,
+          "close_ms": 21547,
+          "update_available_ms": 21547,
+          "camera_engineering_usable": false
+        },
+        {
+          "index": 11,
+          "planned_ms": 22000,
+          "start_ms": 22048,
+          "close_ms": 23552,
+          "update_available_ms": 23552,
+          "camera_engineering_usable": false
+        }
+      ]
+    }
+  ],
+  "pair_comparable": true,
+  "frame_p95_delta_ms": 0.5374199999999991,
+  "schedule_abs_p95_delta_ms": -32
+}
