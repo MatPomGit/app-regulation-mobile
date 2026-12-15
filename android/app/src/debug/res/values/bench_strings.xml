@@ -1,5 +1,5 @@
 <resources>
-    <string name="bench_title">ARC Regulation Mobile: próby techniczne</string>
+    <string name="bench_title">Regulation Mobile: próby techniczne</string>
     <string name="bench_notice">Tylko test techniczny z odpowiedziami syntetycznymi. Bez uczestników. W próbie z kamerą skieruj obiektyw na nieruchomy przedmiot.</string>
     <string name="bench_p01">P01: pomiar 30 s</string>
     <string name="bench_ab">P02: bez kamery → z kamerą (AB)</string>
@@ -17,5 +17,5 @@
     <string name="bench_stopped">Próba przerwana. Nie zastąpiono poprzedniego raportu.</string>
     <string name="bench_camera_error">Nie udało się potwierdzić pracy przedniej kamery. Para jest nieważna.</string>
     <string name="bench_io_error">Nie udało się zapisać raportu.</string>
-    <string name="bench_clip_label">Dane inżynierskie ARC Regulation Mobile</string>
+    <string name="bench_clip_label">Dane inżynierskie Regulation Mobile</string>
 </resources>
