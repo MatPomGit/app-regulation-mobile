@@ -1,13 +1,13 @@
-# ARC-ADHD: P01/P02 engineering evidence v1.0.0
+# ARC-ADHD: P01/P02 engineering evidence v1.1.0
 
-Record date: 2026-12-15. Source: two owner-supplied schema-1 JSON reports, reproduced field-for-field from the chat (formatting normalized). Synthetic responses; no participant data, images, identifiers or raw camera frames. Related: [PR #17](https://github.com/MatPomGit/app-regulation-mobile/pull/17), [#7](https://github.com/MatPomGit/app-regulation-mobile/issues/7), [#11](https://github.com/MatPomGit/app-regulation-mobile/issues/11).
+Record date: 2026-12-15. Source: three owner-supplied schema-1 JSON reports, reproduced field-for-field from the chat (formatting normalized). Synthetic responses; no participant data, images, identifiers or raw camera frames. Related: [PR #17](https://github.com/MatPomGit/app-regulation-mobile/pull/17), [#7](https://github.com/MatPomGit/app-regulation-mobile/issues/7), [#11](https://github.com/MatPomGit/app-regulation-mobile/issues/11).
 
 ## Provenance
 
-- [AB](p02-ab.json): camera OFF then ON; [BA](p02-ba.json): ON then OFF.
+- [AB](p02-ab.json): camera OFF then ON; [BA](p02-ba.json): ON then OFF; [P01 standalone](p01.json): OFF only.
 - Build label: `0.1.0-dev-facial`; source SHA of installed APK: UNAVAILABLE (not supplied). Repository baseline for this record: `97e372ca8a856be3bb7a13c5d56b8931933a7b9d`; PR #17 source HEAD: `2225fa107336f8a7476166834a0228901281788a`. Neither is an attestation of the installed binary.
 - Device model, Android version, refresh rate, illumination, background load and confirmation of identical device/conditions: UNAVAILABLE. Camera resolution 640x480 in both ON runs. No personal device identifiers inferred from chat metadata.
-- Scenario: `rule_b_alternating_synthetic_overlap_1500_500_v1`. Four 30 s runs; 12 synthetic trials per run; 1,500 ms response window; nominal 2,000 ms cadence.
+- Scenario: `rule_b_alternating_synthetic_overlap_1500_500_v1`. Five 30 s runs; 12 synthetic trials per run; 1,500 ms response window; nominal 2,000 ms cadence.
 
 ## Results
 
@@ -22,13 +22,30 @@ Record date: 2026-12-15. Source: two owner-supplied schema-1 JSON reports, repro
 | FrameMetrics delivery drops | 0 | 0 | 0 | 0 |
 | Engineering camera coverage | N/A | 12/12 | N/A | 12/12 |
 
-AB and BA report pair_comparable=true. Observed ON minus OFF P95 differences: AB +0.560665 ms and -28 ms (schedule); BA +0.537420 ms and -32 ms. Unweighted mean of run-level frame P95: OFF 13.768866 ms, ON 14.3179085 ms; difference +0.5490425 ms (+3.99%). Mean run-level schedule P95: OFF 43.5 ms, ON 13.5 ms; difference -30 ms (-68.97%). These are means of quantiles, not pooled quantiles. All 48 trials closed, 141 FrameMetrics samples total, zero reported notification drops, camera coverage 24/24 eligible trials. Minimum third-update margin: 10,458 ms. Session closure overshoot: 1–5 ms.
+AB and BA report pair_comparable=true. Observed ON minus OFF P95 differences: AB +0.560665 ms and -28 ms (schedule); BA +0.537420 ms and -32 ms. Unweighted mean of run-level frame P95: OFF 13.768866 ms, ON 14.3179085 ms; difference +0.5490425 ms (+3.99%). Mean run-level schedule P95: OFF 43.5 ms, ON 13.5 ms; difference -30 ms (-68.97%). These are means of quantiles, not pooled quantiles. Across the P02 pairs, all 48 trials closed, 141 FrameMetrics samples total, zero reported notification drops, camera coverage 24/24 eligible trials. Minimum third-update margin: 10,458 ms. Session closure overshoot: 1–5 ms.
+
+## Standalone P01
+
+| Metric | P01 OFF |
+|---|---:|
+| FrameMetrics samples | 69 |
+| FrameMetrics TOTAL_DURATION P95 (ms) | 12.591234 |
+| Absolute programmatic start error P95 (ms) | 33 |
+| Third computable update (ms) | 19527 |
+| Margin before horizon (ms) | 10473 |
+| Actual close (ms) | 30000 |
+| Valid closed trials | 12/12 |
+| FrameMetrics delivery drops | 0 |
+| Inter-trial gaps (ms) | 499–502 |
+| Response windows (ms) | 1500–1504 |
+
+PASS: all 12 trials closed, five computable updates, third update strictly before horizon, reported scheduling P95 agrees with nearest-rank recomputation. FAIL: one of 11 inter-trial gaps is 499 ms (zero-based trials 4→5). Retained unchanged; strict nominal minimum is 500 ms. The report's pair_comparable=false and null deltas are expected for a single OFF run; not a failed comparison. The standalone run is excluded from paired P02 summaries. Across all three reports: 60/60 trials, 210 FrameMetrics samples, zero reported notification drops, 5/5 third updates before the horizon, 6/55 gaps below 500 ms (all 499 ms). Device/build provenance limitations remain unchanged.
 
 ## Checks and interpretation
 
 - PASS (data consistency): both orders, 12 trials/run, chronological trace, 1,500 ms minimum response window, nearest-rank P95 start deviation, third update from third non-null update timestamp, coverage counts, pair differences.
-- FAIL (strict nominal 500 ms inter-trial gap): 5/44 recorded gaps below 500 ms: AB ON, zero-based trial 0→1: 499 ms; AB ON, zero-based trial 9→10: 499 ms; AB ON, zero-based trial 10→11: 499 ms; BA ON, zero-based trial 2→3: 499 ms; BA ON, zero-based trial 6→7: 499 ms. Retained unchanged; possible timer granularity or scheduling effect, not verified. The app's comparability flag does not test this condition.
-- PASS (observed P01 fixture condition): third update strictly before 30 s in 4/4 runs.
+- FAIL (strict nominal 500 ms inter-trial gap): 5/44 P02 recorded gaps below 500 ms: AB ON, zero-based trial 0→1: 499 ms; AB ON, zero-based trial 9→10: 499 ms; AB ON, zero-based trial 10→11: 499 ms; BA ON, zero-based trial 2→3: 499 ms; BA ON, zero-based trial 6→7: 499 ms. Retained unchanged; possible timer granularity or scheduling effect, not verified. The app's comparability flag does not test this condition.
+- PASS (observed P01 fixture condition): third update strictly before 30 s in 5/5 runs (including standalone P01).
 - PASS (observed P02 comparability/completeness): two reported comparable pairs with no delivery drops and 24/24 eligible ON trials technically usable. No general performance threshold is defined.
 - UNAVAILABLE: installed source SHA and device/conditions metadata; raw frame-duration samples, so frame P95 cannot be independently recomputed.
 - NOT_RUN: independent device rerun, formal device qualification, thermal/battery/physical onset validation, face or gaze validity, participant validation and release qualification.
@@ -37,4 +54,4 @@ The frame metric describes rendered window frames, not camera processing time or
 
 ## Change control
 
-Scope: three evidence files only; no app, workflow or contract changes. R0 evidence documentation; rollback by reverting the evidence commits. Validation performed on reconstructed JSON values before commit; repository CI and independent review are separate from these checks.
+Scope: four evidence files only; no app, workflow or contract changes. R0 evidence documentation; rollback by reverting the evidence commits. Validation performed on reconstructed JSON values before commit; repository CI and independent review are separate from these checks.
