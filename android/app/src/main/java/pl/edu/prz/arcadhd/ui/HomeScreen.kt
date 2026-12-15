@@ -3,6 +3,8 @@ package pl.edu.prz.arcadhd.ui
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import pl.edu.prz.arcadhd.R
 import pl.edu.prz.arcadhd.core.ArticleModule
 import pl.edu.prz.arcadhd.core.StudyVariant
 import pl.edu.prz.arcadhd.onboarding.VariantGuides
@@ -19,7 +21,7 @@ fun HomeScreen(
     var tools by remember { mutableStateOf(false) }
     var details by remember { mutableStateOf(false) }
     val guide = remember(variant.paperId) { VariantGuides.forPaper(variant.paperId) }
-    PreviewFrame("ARC-ADHD", modifier) {
+    PreviewFrame(stringResource(R.string.app_name), modifier) {
         TechnicalBadge()
         SectionCard(guide.title, highlighted = true) {
             Text("Misja kolorów: pomóż robotowi odczytać osiem krótkich sygnałów. Reaguj zgodnie z aktualną regułą, a przy zmianie zasady przejdź przez krótką sekwencję regulacyjną.")
