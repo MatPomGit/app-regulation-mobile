@@ -77,6 +77,14 @@ def clean_sha(path):
     return run(["git", "rev-parse", "HEAD"], path, capture=True).strip()
 
 
+def engineering_tasks():
+    """Use the same debug JVM/lint gates and research assemblies as Android CI."""
+    checks = [task for flavor in VARIANTS.values() for task in (
+        f":app:test{flavor[0]}DebugUnitTest", f":app:lint{flavor[0]}Debug")]
+    packages = [f":app:assemble{flavor[0]}ResearchRelease" for flavor in VARIANTS.values()]
+    return checks, packages
+
+
 def build(args):
     cert = fingerprint(args.certificate_sha256)
     if not 1 <= args.version_code <= 2100000000:
@@ -117,11 +125,9 @@ def build(args):
         run(["gradle", "--no-daemon", "test", "publishMavenJavaPublicationToBuildRepository"],
             path, env=dependency_env)
     run([sys.executable, "scripts/generate_kotlin_session_graph.py", "--check"], env=dependency_env)
-    tasks = [f":app:{task}{flavor[0]}ResearchRelease"
-             for flavor in VARIANTS.values() for task in ("test", "lint", "assemble")]
-    # AGP unit test tasks end in UnitTest, unlike lint and assemble.
-    tasks = [task + "UnitTest" if task.startswith(":app:test") else task for task in tasks]
-    run(["gradle", "--no-daemon", ":app:clean", *tasks], ROOT / "android", env=env)
+    checks, packages = engineering_tasks()
+    run(["gradle", "--no-daemon", ":app:clean", *checks], ROOT / "android", env=dependency_env)
+    run(["gradle", "--no-daemon", *packages], ROOT / "android", env=env)
     if clean_sha(ROOT) != sha:
         raise ValueError("Source changed during build")
     out.parent.mkdir(parents=True, exist_ok=True)

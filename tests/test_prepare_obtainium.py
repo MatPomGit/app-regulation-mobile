@@ -2,7 +2,7 @@ import json
 import re
 import unittest
 from scripts.prepare_obtainium import (
-    APP, VARIANTS, asset_name, fingerprint, obtainium_configs, verify_apk,
+    APP, ROOT, VARIANTS, asset_name, engineering_tasks, fingerprint, obtainium_configs, verify_apk,
 )
 
 
@@ -15,6 +15,17 @@ class ObtainiumTests(unittest.TestCase):
         suffix = VARIANTS[flavor][1]
         return (f"package: name='{APP}.{suffix}' versionCode='2' "
                 f"versionName='0.1.0-rc.1-{suffix}'\nsdkVersion:'26'\ntargetSdkVersion:'37'\n")
+
+    def test_task_set_matches_registered_ci(self):
+        workflow = (ROOT / ".github/workflows/android.yml").read_text()
+        checks, packages = engineering_tasks()
+        self.assertEqual(len(checks), 10)
+        self.assertEqual(len(packages), 5)
+        self.assertEqual(len(set(checks + packages)), 15)
+        for task in checks + packages:
+            self.assertIn(task, workflow)
+        self.assertTrue(all("Debug" in task for task in checks))
+        self.assertTrue(all(task.endswith("ResearchRelease") for task in packages))
 
     def test_exact_five_filters(self):
         configs = obtainium_configs()
