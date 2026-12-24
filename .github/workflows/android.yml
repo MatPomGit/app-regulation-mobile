@@ -84,3 +84,7 @@ jobs:
         working-directory: android
         run: |
           gradle --no-daemon --stacktrace :app:testCoreDebugUnitTest :app:testFacialDebugUnitTest :app:testBilateralDebugUnitTest :app:testEmbodiedArDebugUnitTest :app:testEegDebugUnitTest :app:lintCoreDebug :app:lintFacialDebug :app:lintBilateralDebug :app:lintEmbodiedArDebug :app:lintEegDebug :app:assembleCoreDebug :app:assembleFacialDebug :app:assembleBilateralDebug :app:assembleEmbodiedArDebug :app:assembleEegDebug
+      - name: Compile five research variants (unsigned, no upload)
+        working-directory: android
+        run: |
+          gradle --no-daemon :app:assembleCoreResearchRelease :app:assembleFacialResearchRelease :app:assembleBilateralResearchRelease :app:assembleEmbodiedArResearchRelease :app:assembleEegResearchRelease

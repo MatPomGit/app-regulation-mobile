@@ -16,4 +16,4 @@ gradle :app:testCoreDebugUnitTest :app:lintCoreDebug
 gradle :app:assembleCoreDebug :app:assembleFacialDebug :app:assembleBilateralDebug :app:assembleEmbodiedArDebug :app:assembleEegDebug
 ```
 
-Actual build and physical device validation remain pending. The separate synthetic template event contract is not the Android journal API. See [architecture](ARCHITECTURE.md).
+For the planned owner-only engineering prerelease and Obtainium setup, see [installation](docs/installation.md). No APK release has been published. Physical device validation remains pending. The separate synthetic template event contract is not the Android journal API. See [architecture](ARCHITECTURE.md).
